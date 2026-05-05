@@ -1,17 +1,39 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <TheHeader v-show="showHeader" />
+
+  <div v-show="showName">
+    Nome: {{ lastName }} <br />
+    Sobrenome: {{ firstName }}
+  </div>
+
+  <div v-if="accessLevel === 'admin'">Usuário Admin</div>
+  <div v-else-if="accessLevel === 'ti'">Usuário TI</div>
+  <div v-else>Usuário Normal</div>
+
+  <img alt="Vue logo" src="./assets/logo.png" />
+  <HelloWorld msg="Welcome to Your Vue.js App" />
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import HelloWorld from "./components/HelloWorld.vue";
+import TheHeader from "./components/TheHeader.vue";
 
 export default {
-  name: 'App',
+  name: "App",
   components: {
-    HelloWorld
-  }
-}
+    HelloWorld,
+    TheHeader,
+  },
+  data() {
+    return {
+      showHeader: true,
+      showName: true,
+      firstName: "Yuri",
+      lastName: "Leal",
+      accessLevel: "",
+    };
+  },
+};
 </script>
 
 <style>
